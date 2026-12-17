@@ -16,6 +16,14 @@ Owns declarative theme assets, not renderer code.
 - Accessible contrast and syntax palettes
 - Preview fixtures and validation
 
+## Security and correctness requirements
+
+Treat themes as data, not executable code; bound asset sizes and reject path traversal; require accessible contrast fixtures.
+
+## Qualification criteria
+
+Validate light/dark themes, malformed schemas and oversized assets. Record exact revisions, commands and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Validate sample light and dark themes against the schema.
@@ -39,4 +47,4 @@ Local-first, model-independent, explicit permissions, bounded resources, recover
 
 ## Contributing
 
-Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately.
+Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing remains pending; public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
