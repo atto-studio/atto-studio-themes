@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "atto-light",
+  "name": "Atto Light",
+  "mode": "light",
+  "typography": {
+    "ui_font": "Inter, system-ui, sans-serif",
+    "mono_font": "JetBrains Mono, ui-monospace, monospace",
+    "font_size": 13.0,
+    "line_height": 1.5,
+    "weight": 400
+  },
+  "ui": {
+    "background": "#ffffff",
+    "foreground": "#1f2328",
+    "muted": "#57606a",
+    "accent": "#0550ae",
+    "selection": "#ddf4ff",
+    "cursor": "#0550ae",
+    "line_highlight": "#f6f8fa",
+    "error": "#cf222e",
+    "warning": "#9a6700",
+    "success": "#1a7f37",
+    "info": "#0550ae"
+  },
+  "syntax": {
+    "keyword": "#cf222e",
+    "string": "#0a3069",
+    "comment": "#57606a",
+    "function": "#8250df",
+    "type_name": "#953800",
+    "number": "#0550ae",
+    "operator": "#0550ae",
+    "constant": "#0550ae",
+    "variable": "#1f2328"
+  },
+  "assets": [
+    "assets/pixel.png"
+  ]
+}
