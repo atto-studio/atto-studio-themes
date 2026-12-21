@@ -4,7 +4,7 @@ Community themes for [Atto Studio](https://github.com/atto-studio), a native Rus
 
 ## Status
 
-> Status: local hardened scaffold for declarative light/dark themes with strict schema, WCAG contrast and bounded asset validation, plus the `atto-theme` CLI. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened scaffold for declarative light/dark themes with strict schema, WCAG contrast and bounded asset validation, plus the `atto-theme` CLI. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -45,14 +45,14 @@ cargo run --bin atto-theme -- validate fixtures/themes/atto-light.json
 | Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
 | Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (5 passed, 0 failed) |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699921336 passed for revision `7f17c6f328f6c1f5ec0275fa025b54a06d41c6a9`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - Theme rendering and image preview generation are out of scope; the CLI preview prints measured values only.
 - Contrast checks use WCAG 2.x relative luminance, not APCA; no automated third-party theme review workflow exists.
-- Linux/Windows execution and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows execution is NOT_EXECUTED.
 
 
 ## Scope and ownership
