@@ -4,7 +4,56 @@ Community themes for [Atto Studio](https://github.com/atto-studio), a native Rus
 
 ## Status
 
-Design and bootstrap phase. The capabilities below are planned, not implemented or verified. No production release or passing CI is claimed.
+> Status: local hardened scaffold for declarative light/dark themes with strict schema, WCAG contrast and bounded asset validation, plus the `atto-theme` CLI. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+
+## Implementation status
+
+- Versioned JSON theme schema (schema version 1) covering light/dark mode, typography bounds, UI palette and syntax palette with unknown fields rejected.
+- Strict `#RRGGBB` color parsing and WCAG 2.x relative-luminance contrast checks: 15 text/syntax roles at >= 4.5:1 and accent/cursor at >= 3.0:1, with per-role measurements returned.
+- Background luminance check enforces consistent light/dark mode classification.
+- Bounded preview assets: regular non-symlink `.png/.jpg/.jpeg/.webp` files inside the theme directory, at most 16 assets, 1 MiB each and 4 MiB total, with SHA-256 digests; traversal/symlink/missing/oversized assets fail closed.
+- Fixtures: valid `atto-light.json` and `atto-dark.json`, invalid contrast, schema and mode fixtures, and `assets/pixel.png`.
+- CLI: `atto-theme validate|preview|contrast` (including `--json` validation output).
+
+## Build and test
+
+Use a current stable Rust toolchain (verified with rustc/cargo 1.98.0):
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+```
+
+Example:
+
+```sh
+cargo run --bin atto-theme -- validate fixtures/themes/atto-light.json
+```
+
+## Verification record
+
+- Date: 2026-12-20
+- Platform: macOS 26.6.2 arm64 (Apple Silicon)
+- Toolchain: rustc 1.98.0 (88d9e12ae 2026-08-18), cargo 1.98.0 (797e8a9bc 2026-08-05)
+- Implementation revision: `d9f0df756b55b2233bbb6c7ba2d85e4d152afa2e` (this README status update is the following documentation-only commit)
+- Source audit: no `LICENSE` file added (licensing pending); `#![forbid(unsafe_code)]`; crate lints deny `clippy::all` and `missing_docs`; shell-interpolation greps clean; `src` has no `unwrap`/`expect` (test code uses `expect` only in tests).
+- Evidence labels: `VERIFIED` = command executed locally with the stated outcome; `FAILED` = executed and failed (none at final verification); `NOT_EXECUTED` = not run or not available.
+
+| Check | Outcome |
+| --- | --- |
+| Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
+| Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
+| Tests: `cargo test --all-targets --all-features` | VERIFIED (5 passed, 0 failed) |
+| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
+| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+
+## Known limitations and non-claims
+
+- Theme rendering and image preview generation are out of scope; the CLI preview prints measured values only.
+- Contrast checks use WCAG 2.x relative luminance, not APCA; no automated third-party theme review workflow exists.
+- Linux/Windows execution and remote GitHub Actions CI are NOT_EXECUTED.
+
 
 ## Scope and ownership
 
