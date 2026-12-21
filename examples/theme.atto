@@ -1,0 +1,39 @@
+// Illustrative sketch for atto-studio-themes: how a theme could be
+// declared in Atto. Design goal, not yet executable.
+
+define pub module themes as
+
+  define enum Mode as
+    Light
+    Dark
+  end
+
+  // A color role: semantic name plus a palette entry. Roles, not raw
+  // hex, are what the renderer consumes.
+  define class ColorRole as
+    string role: ""
+    string palette: ""
+  end
+
+  // A theme: its mode, its color roles, and the contrast fixture it
+  // must pass before shipping.
+  define class Theme as
+    Mode mode: Mode.Light
+    Vector<T=ColorRole> colors
+    string contrast_fixture: ""
+  end
+
+  // Themes are data, not code: a theme is shippable only when its
+  // contrast fixture is declared.
+  pub fnc ships(Theme theme) -> bool ::
+    return theme.contrast_fixture != ""
+  end
+
+  pub fnc mode_label(Mode mode) -> string ::
+    return match mode over
+      Mode.Light -> "light"
+      Mode.Dark  -> "dark"
+    end
+  end
+
+end
