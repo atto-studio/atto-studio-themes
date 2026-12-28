@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "atto-dark",
+  "name": "Atto Dark",
+  "mode": "dark",
+  "typography": {
+    "ui_font": "Inter, system-ui, sans-serif",
+    "mono_font": "JetBrains Mono, ui-monospace, monospace",
+    "font_size": 14.0,
+    "line_height": 1.5,
+    "weight": 500
+  },
+  "ui": {
+    "background": "#0d1117",
+    "foreground": "#e6edf3",
+    "muted": "#8b949e",
+    "accent": "#58a6ff",
+    "selection": "#1f6feb",
+    "cursor": "#58a6ff",
+    "line_highlight": "#161b22",
+    "error": "#ff7b72",
+    "warning": "#d29922",
+    "success": "#3fb950",
+    "info": "#58a6ff"
+  },
+  "syntax": {
+    "keyword": "#ff7b72",
+    "string": "#a5d6ff",
+    "comment": "#8b949e",
+    "function": "#d2a8ff",
+    "type_name": "#ffa657",
+    "number": "#79c0ff",
+    "operator": "#79c0ff",
+    "constant": "#79c0ff",
+    "variable": "#e6edf3"
+  },
+  "assets": []
+}
